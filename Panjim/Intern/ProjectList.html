@@ -1,0 +1,353 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background-color: black; /* A vibrant blue */
+            color: #fff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-x: hidden;
+            padding-top: 20px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+            .logo img {
+                width: 60px; /* Adjust logo size as needed */
+                border-radius: 50%;
+            }
+
+            .logo h2 {
+                margin: 10px 0 0;
+                font-size: 22px;
+                font-weight: 700;
+            }
+
+        .sidebar ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+            .sidebar ul li {
+                padding: 15px 20px;
+                text-align: left;
+                cursor: pointer; /* Change cursor to pointer to indicate clickability */
+                transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+                border-radius: 75px; /* Rounded corners */
+                position: relative; /* Position relative to place the pseudo-element */
+            }
+
+                .sidebar ul li.active {
+                    background-color: #ffffff; /* White background */
+                    color: #007bff; /* Blue text color for contrast */
+                    font-weight: 700;
+                    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow effect */
+                }
+
+                .sidebar ul li a {
+                    color: inherit; /* Inherit color from the parent (active) state */
+                    text-decoration: none;
+                    display: flex;
+                    align-items: center;
+                }
+
+                .sidebar ul li i {
+                    margin-right: 10px;
+                }
+
+                .sidebar ul li.active::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    height: 100%;
+                    width: 5px;
+                }
+
+        .main-content {
+            margin-left: 250px; /* Adjust this margin to fit the sidebar */
+            padding: 20px;
+            width: calc(100% - 250px); /* Ensure content stays within the visible area */
+            overflow: auto;
+            position: relative;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px; /* Adds space between row elements and table */
+        }
+
+            .row > div {
+                margin-right: 15px;
+            }
+
+        #searchInput {
+            position: fixed; /* Change position to fixed */
+            top: 75px; /* Adjust the top position as needed */
+            right: 85px; /* Adjust the right position as needed */
+            max-width: 160px; /* Adjust width as needed */
+            z-index: 10; /* Ensure it stays on top of other elements */
+        }
+
+        #showEntries {
+            margin-top: 10px;
+            display: block;
+            width: 200px; /* Adjust width if necessary */
+            margin-bottom: 20px; /* Add space below the dropdown */
+        }
+
+        .button-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* Distributes space between elements */
+        }
+
+            .button-container > div {
+                margin-right: 15px;
+            }
+
+        /* Basic styling for the dropdown */
+        /* Style for the logout button */
+        .logout-form {
+            position: absolute; /* Fixes the form to the viewport */
+            top: 20px; /* Distance from the top of the viewport */
+            right: 20px; /* Distance from the right of the viewport */
+            margin: 0; /* Remove default margin */
+            z-index: 1000; /* Ensure it stays above other content */
+        }
+
+        .logout-button {
+            background-color: black; /* Green background */
+            color: white; /* White text */
+            padding: 10px 15px; /* Padding */
+            border: none; /* No border */
+            border-radius: 4px; /* Rounded corners */
+            cursor: pointer; /* Pointer cursor on hover */
+            font-size: 16px; /* Font size */
+        }
+
+            .logout-button:hover {
+                background-color: blue; /* Darker green on hover */
+            }
+    </style>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            loadTableData();
+
+            function loadTableData() {
+                $.ajax({
+                    type: "POST",
+                    url: "ProjectListForm.aspx/GetData",
+                    data: '{}',
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function (response) {
+                        $('#table').html(response.d);
+                    },
+                    failure: function (response) {
+                        alert("Failed to retrieve data.");
+                    }
+                });
+            }
+
+            // Function to open modal for editing
+            window.editProject = function (name) {
+                $('#userModal').modal('show');
+                $('#userModal').on('shown.bs.modal', function () {
+                    var iframe = $(this).find('iframe')[0];
+                    var iframeDocument = iframe.contentWindow.document;
+
+                    // Set the value of the name field to the current name
+                    iframeDocument.getElementById('txtPname').value = name;
+
+                    // Set the oldName hidden field to the current name for editing purposes
+                    iframeDocument.getElementById('oldPname').value = name;
+
+                    // Add logic to indicate it's an edit (e.g., setting a hidden field or a flag)
+                    iframe.contentWindow.isEditing = true;
+                });
+            };
+
+            // Function to delete a project
+            window.deleteProject = function (name) {
+                if (confirm("Are you sure you want to delete this project?")) {
+                    $.ajax({
+                        type: "POST",
+                        url: "ProjectListForm.aspx/DeleteData",
+                        data: JSON.stringify({ name: name }),
+                        contentType: "application/json; charset=utf-8",
+                        dataType: "json",
+                        success: function () {
+                            loadTableData();
+                        },
+                        failure: function () {
+                            alert("Failed to delete project.");
+                        }
+                    });
+                }
+            };
+
+            // Refresh table data after the modal form submission
+            $('#userModal').on('hidden.bs.modal', function () {
+                loadTableData();
+                var iframe = $(this).find('iframe')[0];
+                var iframeDocument = iframe.contentWindow.document;
+                iframeDocument.getElementById('txtPname').value = '';
+                iframeDocument.getElementById('oldPname').value = '';
+            });
+
+            // Search functionality
+            $('#searchInput').on('keyup', function () {
+                var value = $(this).val().toUpperCase();
+                var rows = $('#table tr').not('.no-records'); // Exclude any existing "Record not found" row
+
+                // Filter rows based on search input
+                var filteredRows = rows.filter(function () {
+                    return $(this).text().toUpperCase().indexOf(value) > -1;
+                });
+
+                // Hide all rows and show only filtered rows
+                rows.hide();
+                filteredRows.show();
+
+                // Show "Record not found" if no rows are visible and input is not empty
+                if (filteredRows.length === 0 && value !== "") {
+                    if ($('#table').find('.no-records').length === 0) {
+                        $('#table').append('<tr class="no-records"><td colspan="100%"><center>Record not found</center></td></tr>');
+                    }
+                } else {
+                    $('#table').find('.no-records').remove();
+                }
+            });
+
+            // Show entries functionality
+            $('#showEntries').on('change', function () {
+                var selected = $(this).val();
+                $('#table tr').each(function () {
+                    var row = $(this);
+                    // Show or hide rows based on the selected value (adjust logic as needed)
+                    row.show(); // Implement logic to handle entries based on the selected value
+                });
+            });
+
+
+            // Set active link
+            $('#adminuserlink').addClass('active');
+            $('#adminvendorlink').addClass('active');
+            $('#adminprojectlistlink').addClass('active');
+            $('#adminitemslink').addClass('active');
+            $('#adminapprovalslink').addClass('active');
+            $('#adminreportslink').addClass('active');
+        });
+    </script>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <img src="/Intern/logo.jpg" alt="Logo" /> <!-- Replace with your logo URL -->
+            <h2>Nextgen Solutions</h2>
+        </div>
+        <ul>
+            <li><a href="#"><i class="fas fa-user-circle"></i> Admin<br />Administrator</a></li>
+            <li><a href="/Intern/User.html"><i class="fas fa-user"></i> User</a></li>
+            <li><a href="/Intern/Vendor.html"><i class="fas fa-cogs"></i> Vendor</a></li>
+            <li id="adminprojectlistlink"><a href="/Intern/ProjectList.html"><i class="fas fa-project-diagram"></i> Project List</a></li>
+            <li><a href="/Intern/Items.html"><i class="fas fa-box"></i> Items</a></li>
+            <li><a href="/Intern/UserApprovalIndents.html"><i class="fas fa-user-check"></i> Approvals</a></li>
+            <li><a href="/Intern/Reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+            <li><a href="#"><i class="fas fa-calendar-day"></i> Daily Receipt Reports</a></li>
+            <li>
+                <div>
+                    <form action="/UserLogin/Logout" method="post" <i class="fas fa-sign-out-alt"></i>
+            <button type="submit" class="logout-button">Logout</button>
+        </form>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h2>Project List</h2>
+                </div>
+                <div class="col-md-6">
+                    <div class="button-container">
+                        <button id="addUserBtn" class="btn btn-primary my-3" data-toggle="modal" data-target="#userModal">Add Project</button>
+                    </div>
+                    <!-- Search bar positioned in the top-right corner -->
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search...">
+                    <select id="showEntries" class="form-control">
+                        <option value="10">Show 10 Entries</option>
+                        <option value="25">Show 25 Entries</option>
+                        <option value="50">Show 50 Entries</option>
+                        <option value="100">Show 100 Entries</option>
+                    </select>
+                </div>
+            </div>
+
+            <table class="table table-striped table-bordered">
+                <thead>
+                    <tr>
+
+                        <th>Name</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="table">
+                    <!-- User rows will be added here -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="modal fade" id="userModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="false">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Add Project</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <!-- Load WebForm Content here -->
+                        <iframe src="/Intern/ProjectListForm.aspx" style="width:100%; height:500px; border:none;"></iframe>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</body>
+</html>

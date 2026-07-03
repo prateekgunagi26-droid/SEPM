@@ -1,0 +1,133 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\prate\\source\\repos\\Panjim\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{3B998CFB-845E-4650-A73B-526D0DCEF272}|Panjim\\Panjim.csproj|c:\\users\\prate\\source\\repos\\panjim\\panjim\\views\\userlogin\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B998CFB-845E-4650-A73B-526D0DCEF272}|Panjim\\Panjim.csproj|solutionrelative:panjim\\views\\userlogin\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B998CFB-845E-4650-A73B-526D0DCEF272}|Panjim\\Panjim.csproj|C:\\Users\\prate\\source\\repos\\Panjim\\panjim\\intern\\indenter.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B998CFB-845E-4650-A73B-526D0DCEF272}|Panjim\\Panjim.csproj|solutionrelative:panjim\\intern\\indenter.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B998CFB-845E-4650-A73B-526D0DCEF272}|Panjim\\Panjim.csproj|C:\\Users\\prate\\source\\repos\\Panjim\\panjim\\intern\\stores.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B998CFB-845E-4650-A73B-526D0DCEF272}|Panjim\\Panjim.csproj|solutionrelative:panjim\\intern\\stores.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B998CFB-845E-4650-A73B-526D0DCEF272}|Panjim\\Panjim.csproj|C:\\Users\\prate\\source\\repos\\Panjim\\panjim\\intern\\purchase.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B998CFB-845E-4650-A73B-526D0DCEF272}|Panjim\\Panjim.csproj|solutionrelative:panjim\\intern\\purchase.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B998CFB-845E-4650-A73B-526D0DCEF272}|Panjim\\Panjim.csproj|C:\\Users\\prate\\source\\repos\\Panjim\\panjim\\intern\\items.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B998CFB-845E-4650-A73B-526D0DCEF272}|Panjim\\Panjim.csproj|solutionrelative:panjim\\intern\\items.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B998CFB-845E-4650-A73B-526D0DCEF272}|Panjim\\Panjim.csproj|C:\\Users\\prate\\source\\repos\\Panjim\\panjim\\intern\\admin.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B998CFB-845E-4650-A73B-526D0DCEF272}|Panjim\\Panjim.csproj|solutionrelative:panjim\\intern\\admin.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B998CFB-845E-4650-A73B-526D0DCEF272}|Panjim\\Panjim.csproj|C:\\Users\\prate\\source\\repos\\Panjim\\panjim\\controllers\\userlogincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B998CFB-845E-4650-A73B-526D0DCEF272}|Panjim\\Panjim.csproj|solutionrelative:panjim\\controllers\\userlogincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Items.html",
+              "DocumentMoniker": "C:\\Users\\prate\\source\\repos\\Panjim\\Panjim\\Intern\\Items.html",
+              "RelativeDocumentMoniker": "Panjim\\Intern\\Items.html",
+              "ToolTip": "C:\\Users\\prate\\source\\repos\\Panjim\\Panjim\\Intern\\Items.html",
+              "RelativeToolTip": "Panjim\\Intern\\Items.html",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-02-15T16:29:44.812Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "UserLoginController.cs",
+              "DocumentMoniker": "C:\\Users\\prate\\source\\repos\\Panjim\\Panjim\\Controllers\\UserLoginController.cs",
+              "RelativeDocumentMoniker": "Panjim\\Controllers\\UserLoginController.cs",
+              "ToolTip": "C:\\Users\\prate\\source\\repos\\Panjim\\Panjim\\Controllers\\UserLoginController.cs",
+              "RelativeToolTip": "Panjim\\Controllers\\UserLoginController.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAEoAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-08-23T04:43:23.002Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Admin.html",
+              "DocumentMoniker": "C:\\Users\\prate\\source\\repos\\Panjim\\Panjim\\Intern\\Admin.html",
+              "RelativeDocumentMoniker": "Panjim\\Intern\\Admin.html",
+              "ToolTip": "C:\\Users\\prate\\source\\repos\\Panjim\\Panjim\\Intern\\Admin.html",
+              "RelativeToolTip": "Panjim\\Intern\\Admin.html",
+              "ViewState": "AQIAAJAAAAAAAAAAAAAAAIYAAAAqAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2024-08-18T13:53:08.911Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Indenter.html",
+              "DocumentMoniker": "C:\\Users\\prate\\source\\repos\\Panjim\\Panjim\\Intern\\Indenter.html",
+              "RelativeDocumentMoniker": "Panjim\\Intern\\Indenter.html",
+              "ToolTip": "C:\\Users\\prate\\source\\repos\\Panjim\\Panjim\\Intern\\Indenter.html",
+              "RelativeToolTip": "Panjim\\Intern\\Indenter.html",
+              "ViewState": "AQIAAMMAAAAAAAAAAAAAANcAAACBAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2024-08-18T13:53:14.873Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Stores.html",
+              "DocumentMoniker": "C:\\Users\\prate\\source\\repos\\Panjim\\Panjim\\Intern\\Stores.html",
+              "RelativeDocumentMoniker": "Panjim\\Intern\\Stores.html",
+              "ToolTip": "C:\\Users\\prate\\source\\repos\\Panjim\\Panjim\\Intern\\Stores.html",
+              "RelativeToolTip": "Panjim\\Intern\\Stores.html",
+              "ViewState": "AQIAANgAAAAAAAAAAAAAAPEAAAAhAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2024-08-18T13:53:21.535Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Purchase.html",
+              "DocumentMoniker": "C:\\Users\\prate\\source\\repos\\Panjim\\Panjim\\Intern\\Purchase.html",
+              "RelativeDocumentMoniker": "Panjim\\Intern\\Purchase.html",
+              "ToolTip": "C:\\Users\\prate\\source\\repos\\Panjim\\Panjim\\Intern\\Purchase.html",
+              "RelativeToolTip": "Panjim\\Intern\\Purchase.html",
+              "ViewState": "AQIAAIcAAAAAAAAAAAAAAO4AAAAhAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2024-08-23T08:48:28.25Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\prate\\source\\repos\\Panjim\\Panjim\\Views\\UserLogin\\Login.cshtml",
+              "RelativeDocumentMoniker": "Panjim\\Views\\UserLogin\\Login.cshtml",
+              "ToolTip": "C:\\Users\\prate\\source\\repos\\Panjim\\Panjim\\Views\\UserLogin\\Login.cshtml",
+              "RelativeToolTip": "Panjim\\Views\\UserLogin\\Login.cshtml",
+              "ViewState": "AQIAAEsAAAAAAAAAAAAAAFUAAAAMAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-08-23T04:57:35.991Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
